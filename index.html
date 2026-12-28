@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Для тебя ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;
+font-family:Georgia,serif;
+background:linear-gradient(145deg,#ffe4ef,#fff5f8,#fbd0e1);
+color:#9e426b;text-align:center;
+overflow-x:hidden;
+}
+main{padding:55px 22px 40px;max-width:500px;margin:auto}
+h1{font-size:34px}
+p{font-size:19px;line-height:1.6}
+.card{
+background:#ffffffc9;border-radius:25px;
+padding:27px 20px;margin-top:25px;
+box-shadow:0 10px 35px #d77da333;
+}
+button{
+border:0;border-radius:30px;padding:15px 25px;
+background:#e982ac;color:white;font-size:17px;
+margin:10px;cursor:pointer;
+}
+button:active{transform:scale(.96)}
+.hidden{display:none}
+.heart{
+position:fixed;bottom:-30px;pointer-events:none;
+animation:float 7s linear forwards;z-index:0;
+}
+@keyframes float{
+to{transform:translateY(-110vh) rotate(35deg);opacity:0}
+}
+#letter{white-space:pre-line;text-align:left}
+.envelope{font-size:75px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+</style>
+</head>
+<body>
+<main>
+<div style="font-size:45px">💕 🌷 💕</div>
+<h1>У меня для тебя сюрприз</h1>
+<p>Я приготовил кое-что особенное.<br>Но сначала пройди маленький квест ❤️</p>
+
+<section class="card" id="start">
+<h2>Готова? 💗</h2>
+<button onclick="begin()">Начать ✨</button>
+</section>
+
+<section class="card hidden" id="quiz">
+<h2 id="question"></h2>
+<div id="answers"></div>
+<p id="progress"></p>
+</section>
+
+<section class="card hidden" id="end">
+<div class="envelope">💌</div>
+<h2>Ты прошла квест!</h2>
+<p>А теперь самое главное...</p>
+<button onclick="openLetter()">Открыть письмо ❤️</button>
+</section>
+
+<section class="card hidden" id="message">
+<h2>Моё письмо тебе 💗</h2>
+<p id="letter">Ты — очень особенный человек.
+Я хочу, чтобы ты чаще улыбалась и всегда знала, как много значишь.
+
+Спасибо за все наши моменты, за твою улыбку и за то, что ты есть.
+
+Ты — моё самое прекрасное чудо 🩷 Я хочу лишь сказать, что ты просто прекрасна, мы знаем друг друга немного, но, я тебя обожаю и люблю, я уже не могу просто без тебя жить, постоянно думаю о тебе, постоянно обижаюсь на себя за то что тебе говорю или если не пишу. Ты просто очаровательная, внимательная, лучшая, любимая, я тебя так боюсь потерять, я тебя просто обожаю, спасибо тебе за все, любимая. Спасибо за каждую мелочь, за разговоры, за слова, за подарки, мне это очень дорого, ну это просто бесценно, по другому никак не скажешь, я от тебя без ума, ты лучшая, Аришка❤️
+
+С любовью 💕</p>
+<div style="font-size:45px">❤️🌷❤️</div>
+</section>
+</main>
+
+<script>
+const questions=[
+{q:"Что делает день прекраснее?",a:["Твоя улыбка ❤️","Наш разговор 💗","Милые слова 💞"]},
+{q:"Что лучше всего сохранить навсегда?",a:["Наши воспоминания 💗","Все разговоры ❤️‍🩹","Лучшие моменты с нами 💓 "]},
+{q:"Что ждёт тебя в конце?",a:["Секрет 🎁","Письмо 💌","Много любви ❤️"]}
+];
+let current=0;
+
+function begin(){
+document.getElementById('start').classList.add('hidden');
+document.getElementById('quiz').classList.remove('hidden');
+showQuestion();
+}
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById('question').textContent=q.q;
+document.getElementById('progress').textContent=
+"Вопрос "+(current+1)+" из "+questions.length;
+let box=document.getElementById('answers');
+box.innerHTML='';
+q.a.forEach(answer=>{
+let b=document.createElement('button');
+b.textContent=answer;
+b.onclick=next;
+box.appendChild(b);
+});
+}
+
+function next(){
+current++;
+if(current<questions.length){
+showQuestion();
+}else{
+document.getElementById('quiz').classList.add('hidden');
+document.getElementById('end').classList.remove('hidden');
+}
+}
+
+function openLetter(){
+document.getElementById('end').classList.add('hidden');
+document.getElementById('message').classList.remove('hidden');
+}
+
+setInterval(()=>{
+let h=document.createElement('div');
+h.className='heart';
+h.textContent=['❤️','💕','💗','🌸'][Math.floor(Math.random()*4)];
+h.style.left=Math.random()*100+'vw';
+h.style.fontSize=(16+Math.random()*20)+'px';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},650);
+</script>
+</body>
+</html>
